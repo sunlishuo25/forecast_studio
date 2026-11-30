@@ -1,0 +1,18 @@
+{
+  "astral": {
+    "base_url": "",
+    "api_key": "",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "medium"
+  },
+  "deepseek": {
+    "base_url": "",
+    "api_key": "",
+    "model": "deepseek-v4.1-flash-1017"
+  },
+  "glm": {
+    "base_url": "",
+    "api_key": "",
+    "model": "glm-5.4"
+  }
+}

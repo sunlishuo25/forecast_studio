@@ -1,0 +1,244 @@
+[
+  {
+    "case": "case_01",
+    "file": "case_01.xlsx",
+    "request": "预测销量甲未来7步。",
+    "expected": {
+      "time_col": "日期",
+      "need_sort": false,
+      "granularity": "1D",
+      "id_col": null,
+      "target_cols": [
+        "销量甲"
+      ],
+      "past_covariates": [],
+      "known_future_covariates": [],
+      "prediction_length": 7,
+      "cleaning_ops": []
+    }
+  },
+  {
+    "case": "case_02",
+    "file": "case_02.xlsx",
+    "request": "预测销量甲未来7步。按时间排序，去掉件，负数置零，缺日保留缺失。",
+    "expected": {
+      "time_col": "日期",
+      "need_sort": true,
+      "granularity": "1D",
+      "id_col": null,
+      "target_cols": [
+        "销量甲"
+      ],
+      "past_covariates": [],
+      "known_future_covariates": [],
+      "prediction_length": 7,
+      "cleaning_ops": [
+        {
+          "column": "销量甲",
+          "op": "strip_unit"
+        },
+        {
+          "column": "销量甲",
+          "op": "negative_to_zero"
+        },
+        {
+          "column": "销量甲",
+          "op": "keep_missing"
+        }
+      ]
+    }
+  },
+  {
+    "case": "case_03",
+    "file": "case_03.xlsx",
+    "request": "预测销量甲、销量乙未来14步。",
+    "expected": {
+      "time_col": "日期",
+      "need_sort": false,
+      "granularity": "1D",
+      "id_col": null,
+      "target_cols": [
+        "销量甲",
+        "销量乙"
+      ],
+      "past_covariates": [],
+      "known_future_covariates": [],
+      "prediction_length": 14,
+      "cleaning_ops": []
+    }
+  },
+  {
+    "case": "case_04",
+    "file": "日销量与排期.xlsx",
+    "request": "预测销量甲未来7步。末尾空白是待预测期，结合已排好的活动和星期。",
+    "expected": {
+      "time_col": "日期",
+      "need_sort": false,
+      "granularity": "1D",
+      "id_col": null,
+      "target_cols": [
+        "销量甲"
+      ],
+      "past_covariates": [],
+      "known_future_covariates": [
+        "活动",
+        "星期"
+      ],
+      "prediction_length": 7,
+      "cleaning_ops": []
+    }
+  },
+  {
+    "case": "case_05",
+    "file": "case_05.xlsx",
+    "request": "预测销量甲和销量乙未来七天。X17 是锁定的排期，结合它和星期判断。",
+    "expected": {
+      "time_col": "日期",
+      "need_sort": false,
+      "granularity": "1D",
+      "id_col": null,
+      "target_cols": [
+        "销量甲",
+        "销量乙"
+      ],
+      "past_covariates": [],
+      "known_future_covariates": [
+        "X17",
+        "星期"
+      ],
+      "prediction_length": 7,
+      "cleaning_ops": []
+    }
+  },
+  {
+    "case": "case_06",
+    "file": "case_06.xlsx",
+    "request": "预测销量甲未来半天。",
+    "expected": {
+      "time_col": "日期",
+      "need_sort": false,
+      "granularity": "1H",
+      "id_col": null,
+      "target_cols": [
+        "销量甲"
+      ],
+      "past_covariates": [],
+      "known_future_covariates": [],
+      "prediction_length": 12,
+      "cleaning_ops": []
+    }
+  },
+  {
+    "case": "case_07",
+    "file": "case_07.xlsx",
+    "request": "预测销量甲未来一小时。",
+    "expected": {
+      "time_col": "日期",
+      "need_sort": false,
+      "granularity": "15min",
+      "id_col": null,
+      "target_cols": [
+        "销量甲"
+      ],
+      "past_covariates": [],
+      "known_future_covariates": [],
+      "prediction_length": 4,
+      "cleaning_ops": []
+    }
+  },
+  {
+    "case": "case_08",
+    "file": "case_08.xlsx",
+    "request": "预测销量甲未来一小时。",
+    "expected": {
+      "time_col": "日期",
+      "need_sort": false,
+      "granularity": "5min",
+      "id_col": null,
+      "target_cols": [
+        "销量甲"
+      ],
+      "past_covariates": [],
+      "known_future_covariates": [],
+      "prediction_length": 12,
+      "cleaning_ops": []
+    }
+  },
+  {
+    "case": "case_09",
+    "file": "case_09.xlsx",
+    "request": "预测销量甲未来半小时。",
+    "expected": {
+      "time_col": "日期",
+      "need_sort": false,
+      "granularity": "1min",
+      "id_col": null,
+      "target_cols": [
+        "销量甲"
+      ],
+      "past_covariates": [],
+      "known_future_covariates": [],
+      "prediction_length": 30,
+      "cleaning_ops": []
+    }
+  },
+  {
+    "case": "case_10",
+    "file": "case_10.xlsx",
+    "request": "预测销量甲未来四周。",
+    "expected": {
+      "time_col": "日期",
+      "need_sort": false,
+      "granularity": "1W",
+      "id_col": null,
+      "target_cols": [
+        "销量甲"
+      ],
+      "past_covariates": [],
+      "known_future_covariates": [],
+      "prediction_length": 4,
+      "cleaning_ops": []
+    }
+  },
+  {
+    "case": "case_11",
+    "file": "case_11.xlsx",
+    "request": "预测销量甲未来7步。销量乙只在历史可用，作为辅助输入。",
+    "expected": {
+      "time_col": "日期",
+      "need_sort": false,
+      "granularity": "1D",
+      "id_col": null,
+      "target_cols": [
+        "销量甲"
+      ],
+      "past_covariates": [
+        "销量乙"
+      ],
+      "known_future_covariates": [],
+      "prediction_length": 7,
+      "cleaning_ops": []
+    }
+  },
+  {
+    "case": "case_12",
+    "file": "case_12.xlsx",
+    "request": "预测销量甲未来7步。每个平台 × SKU 各算一条。",
+    "expected": {
+      "time_col": "日期",
+      "need_sort": false,
+      "granularity": "1D",
+      "id_col": [
+        "平台",
+        "SKU"
+      ],
+      "target_cols": [
+        "销量甲"
+      ],
+      "past_covariates": [],
+      "known_future_covariates": [],
+      "prediction_length": 7,
+      "cleaning_ops": []
+    }
+  }
+]

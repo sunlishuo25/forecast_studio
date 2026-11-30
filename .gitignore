@@ -1,0 +1,23 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+private/
+config/*.local.json
+
+models/
+outputs/**/*
+!outputs/**/
+!outputs/**/*.py
+!outputs/**/sku.txt
+
+.runtime/
+
+# Local runtime state and business test evidence must not be published.
+*.sqlite3
+*.sqlite3-*
+*.log
+验收/
+admin/app/logs/
